@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Registration Form</title>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+.container {
+    background: white;
+    padding: 30px 35px;
+    border-radius: 15px;
+    width: 380px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #667eea;
+    outline: none;
+}
+
+.success-border {
+    border: 1px solid green;
+}
+
+.error-border {
+    border: 1px solid red;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+.strength {
+    height: 6px;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+.toggle {
+    float: right;
+    cursor: pointer;
+    font-size: 12px;
+    color: #667eea;
+}
+</style>
+
+<script>
+function validateUsername() {
+    let user = document.getElementById("username");
+    let msg = document.getElementById("userError");
+
+    if (user.value.trim() === "") {
+        msg.innerText = "Username cannot be empty";
+        user.className = "error-border";
+        return false;
+    }
+    msg.innerText = "";
+    user.className = "success-border";
+    return true;
+}
+
+function validatePassword() {
+    let pass = document.getElementById("password");
+    let msg = document.getElementById("passError");
+    let strengthBar = document.getElementById("strengthBar");
+
+    if (pass.value.length < 6) {
+        msg.innerText = "Minimum 6 characters required";
+        pass.className = "error-border";
+        strengthBar.style.width = "30%";
+        strengthBar.style.background = "red";
+        return false;
+    }
+
+    if (pass.value.length < 8) {
+        strengthBar.style.width = "60%";
+        strengthBar.style.background = "orange";
+    } else {
+        strengthBar.style.width = "100%";
+        strengthBar.style.background = "green";
+    }
+
+    msg.innerText = "";
+    pass.className = "success-border";
+    return true;
+}
+
+function validateConfirmPassword() {
+    let pass = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword");
+    let msg = document.getElementById("confirmError");
+
+    if (confirm.value !== pass) {
+        msg.innerText = "Passwords do not match";
+        confirm.className = "error-border";
+        return false;
+    }
+
+    msg.innerText = "";
+    confirm.className = "success-border";
+    return true;
+}
+
+function validateEmail() {
+    let email = document.getElementById("email");
+    let msg = document.getElementById("emailError");
+    let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (!pattern.test(email.value)) {
+        msg.innerText = "Invalid email format";
+        email.className = "error-border";
+        return false;
+    }
+
+    msg.innerText = "";
+    email.className = "success-border";
+    return true;
+}
+
+function validateMobile() {
+    let mobile = document.getElementById("mobile");
+    let msg = document.getElementById("mobileError");
+    let pattern = /^[0-9]{10}$/;
+
+    if (!pattern.test(mobile.value)) {
+        msg.innerText = "Enter exactly 10 digits";
+        mobile.className = "error-border";
+        return false;
+    }
+
+    msg.innerText = "";
+    mobile.className = "success-border";
+    return true;
+}
+
+function togglePassword(id) {
+    let field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+function validateForm() {
+    if (
+        validateUsername() &&
+        validatePassword() &&
+        validateConfirmPassword() &&
+        validateEmail() &&
+        validateMobile()
+    ) {
+        alert("Registration Successful!");
+        return true;
+    }
+    alert("Please fix errors before submitting");
+    return false;
+}
+</script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Register</h2>
+
+    <form onsubmit="return validateForm()">
+        <label>Username</label>
+        <input type="text" id="username" onkeyup="validateUsername()">
+        <div id="userError" class="error"></div>
+
+        <label>Password <span class="toggle" onclick="togglePassword('password')">Show/Hide</span></label>
+        <input type="password" id="password" onkeyup="validatePassword()">
+        <div class="strength" id="strengthBar"></div>
+        <div id="passError" class="error"></div>
+
+        <label>Confirm Password <span class="toggle" onclick="togglePassword('confirmPassword')">Show/Hide</span></label>
+        <input type="password" id="confirmPassword" onkeyup="validateConfirmPassword()">
+        <div id="confirmError" class="error"></div>
+
+        <label>Email</label>
+        <input type="text" id="email" onkeyup="validateEmail()">
+        <div id="emailError" class="error"></div>
+
+        <label>Mobile Number</label>
+        <input type="text" id="mobile" onkeyup="validateMobile()">
+        <div id="mobileError" class="error"></div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+</body>
+</html>
